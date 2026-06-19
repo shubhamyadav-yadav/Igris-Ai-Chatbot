@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGRIS AI — Chat</title>
+  <meta name="description" content="Chat with IGRIS — your intelligent AI assistant built by SHUBHAM YADAV." />
+  <meta name="author" content="SHUBHAM YADAV" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="chat-body">
+
+  <!-- Animated Background -->
+  <div class="bg-lines" aria-hidden="true">
+    <div class="tech-line tech-line-1"></div>
+    <div class="tech-line tech-line-2"></div>
+    <div class="tech-line tech-line-3"></div>
+    <div class="tech-line tech-line-4"></div>
+    <div class="tech-line tech-line-5"></div>
+    <div class="tech-line tech-line-6"></div>
+    <div class="tech-line tech-line-7"></div>
+    <div class="tech-line tech-line-8"></div>
+  </div>
+
+  <div class="chat-wrapper fade-in">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <a href="/" class="back-btn" id="backBtn" title="Back to home">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <div class="chat-header-brand">
+        <div class="dot dot-green pulse-anim"></div>
+        <span class="chat-brand-title logo-text">IGRIS</span>
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">Online</span>
+        </div>
+      </div>
+      <div class="header-clock" id="headerClock">00:00</div>
+    </header>
+
+    <!-- Messages Area -->
+    <section class="messages-area" id="messagesArea" aria-live="polite" aria-label="Chat messages">
+
+      <!-- Welcome message -->
+      <div class="message message--assistant" id="welcomeMsg">
+        <div class="message-bubble bubble--assistant">
+          <div class="bubble-header">
+            <div class="dot dot-green pulse-anim"></div>
+            <span class="bubble-name">IGRIS</span>
+          </div>
+          <div class="bubble-body">
+            <p>Greetings. I am <strong>IGRIS</strong> — an advanced AI assistant created by <strong>SHUBHAM YADAV</strong>.</p>
+            <p style="margin-top:0.5rem">I am ready to assist you with complex queries, creative tasks, coding, analysis, and much more.</p>
+            <p style="margin-top:0.5rem">How may I assist you today? ⚡</p>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Typing Indicator -->
+    <div class="typing-indicator" id="typingIndicator" style="display:none">
+      <div class="typing-bubble">
+        <span class="dot-green pulse-anim" style="width:8px;height:8px;border-radius:50%;display:inline-block;"></span>
+        <span class="typing-label">IGRIS is thinking</span>
+        <span class="dots-anim"><span>.</span><span>.</span><span>.</span></span>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form class="chat-input-form" id="chatForm" autocomplete="off">
+      <div class="input-row">
+        <input
+          type="text"
+          id="messageInput"
+          class="chat-input"
+          placeholder="Ask IGRIS anything..."
+          autocomplete="off"
+          spellcheck="true"
+          aria-label="Message input"
+        />
+        <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+          <i class="fas fa-paper-plane" id="sendIcon"></i>
+          <div class="spinner" id="sendSpinner" style="display:none"></div>
+        </button>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send &nbsp;·&nbsp; Powered by Google Gemini</p>
+    </form>
+
+  </div>
+
+  <script src="/static/js/chat.js"></script>
+  <script>
+    // Header clock
+    function updateHeaderClock() {
+      document.getElementById("headerClock").textContent =
+        new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    }
+    updateHeaderClock();
+    setInterval(updateHeaderClock, 1000);
+
+    // Back button fade
+    document.getElementById("backBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelector(".chat-wrapper").classList.add("fade-out");
+      setTimeout(() => { window.location.href = "/"; }, 280);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGRIS AI — Advanced AI Assistant</title>
+  <meta name="description" content="IGRIS AI — Your intelligent companion for complex queries, creative tasks, and seamless AI assistance. Built by SHUBHAM YADAV." />
+  <meta name="author" content="SHUBHAM YADAV" />
+  <meta property="og:title" content="IGRIS AI — Advanced AI Assistant" />
+  <meta property="og:description" content="Experience the future of AI conversation with IGRIS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper fade-in">
+
+    <!-- Animated Background -->
+    <div class="bg-lines" aria-hidden="true">
+      <div class="tech-line tech-line-1"></div>
+      <div class="tech-line tech-line-2"></div>
+      <div class="tech-line tech-line-3"></div>
+      <div class="tech-line tech-line-4"></div>
+      <div class="tech-line tech-line-5"></div>
+      <div class="tech-line tech-line-6"></div>
+      <div class="tech-line tech-line-7"></div>
+      <div class="tech-line tech-line-8"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="hero-section">
+
+      <!-- Clock -->
+      <div class="clock-widget" id="clockWidget">
+        <div class="clock-time" id="clockTime">00:00:00</div>
+        <div class="clock-date" id="clockDate">Loading...</div>
+      </div>
+
+      <!-- Logo -->
+      <div class="logo-section">
+        <div class="logo-row">
+          <div class="dot dot-green pulse-anim"></div>
+          <h1 class="logo-title" aria-label="IGRIS">
+            <span class="letter letter-1">I</span><span class="letter letter-2">G</span><span class="letter letter-3">R</span><span class="letter letter-4">I</span><span class="letter letter-5">S</span>
+          </h1>
+          <div class="dot dot-cyan pulse-anim"></div>
+        </div>
+        <p class="logo-sub">Advanced AI Assistant</p>
+        <p class="logo-desc">
+          Experience the future of AI conversation with IGRIS — your intelligent companion
+          for complex queries, creative tasks, and seamless assistance.
+        </p>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-group">
+        <a href="/chat" class="btn btn-primary glow-anim" id="startChatBtn">
+          <i class="fas fa-comments"></i> Start Chatting
+        </a>
+        <a href="/documentation" class="btn btn-secondary" id="docsBtn">
+          <i class="fas fa-book"></i> Documentation
+        </a>
+      </div>
+
+      <!-- Feature Cards -->
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--green">
+          <div class="feature-icon icon-green">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 class="feature-title title-green">Intelligent Responses</h3>
+          <p class="feature-desc">
+            Advanced AI capabilities for complex reasoning, creative writing, and
+            problem-solving across multiple domains.
+          </p>
+        </div>
+
+        <div class="feature-card feature-card--cyan">
+          <div class="feature-icon icon-cyan">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 class="feature-title title-cyan">Lightning Fast</h3>
+          <p class="feature-desc">
+            Powered by Google Gemini for ultra-fast responses with deep understanding
+            of context and nuance in every query.
+          </p>
+        </div>
+
+        <div class="feature-card feature-card--magenta">
+          <div class="feature-icon icon-magenta">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title title-magenta">Secure &amp; Private</h3>
+          <p class="feature-desc">
+            Your conversations are processed securely. No data stored, no tracking —
+            pure privacy-focused AI assistance.
+          </p>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p>Built with <i class="fas fa-heart" style="color:#FF3366"></i> by <strong>SHUBHAM YADAV</strong> &mdash; IGRIS AI &copy; 2025</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Real-time clock
+    function updateClock() {
+      const now = new Date();
+      document.getElementById("clockTime").textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      document.getElementById("clockDate").textContent = now.toLocaleDateString([], { weekday: "short", year: "numeric", month: "short", day: "numeric" });
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Smooth navigate with fade-out
+    document.querySelectorAll("a[href]").forEach(link => {
+      link.addEventListener("click", function(e) {
+        const href = this.getAttribute("href");
+        if (href && href.startsWith("/") && !href.startsWith("//")) {
+          e.preventDefault();
+          document.querySelector(".page-wrapper").classList.add("fade-out");
+          setTimeout(() => { window.location.href = href; }, 280);
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGRIS AI — Security</title>
+  <meta name="description" content="IGRIS AI security features — privacy, encryption, and data protection." />
+  <meta name="author" content="SHUBHAM YADAV" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper fade-in">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <a href="/" class="back-btn" id="backBtn" title="Back to home">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <div class="chat-header-brand">
+        <div class="dot dot-green pulse-anim"></div>
+        <span class="chat-brand-title logo-text">IGRIS Security</span>
+      </div>
+      <div></div>
+    </header>
+
+    <div class="container" style="padding: 3rem 2rem; max-width: 1100px; margin: 0 auto;">
+
+      <div class="features-grid">
+        <div class="feature-card feature-card--green">
+          <div class="feature-icon icon-green"><i class="fas fa-shield-alt"></i></div>
+          <h3 class="feature-title title-green">Quantum Encryption</h3>
+          <p class="feature-desc">Advanced quantum-resistant encryption protocols ensure your data remains secure. Utilizing state-of-the-art lattice-based cryptography.</p>
+          <div style="margin-top:1rem;color:#00FF94;font-size:0.85rem"><i class="fas fa-check-circle"></i> 256-bit encryption</div>
+        </div>
+        <div class="feature-card feature-card--cyan">
+          <div class="feature-icon icon-cyan"><i class="fas fa-network-wired"></i></div>
+          <h3 class="feature-title title-cyan">Secure Communications</h3>
+          <p class="feature-desc">End-to-end encrypted channels with zero-knowledge protocols. Your conversations remain private with military-grade protection.</p>
+          <div style="margin-top:1rem;color:#00FFFF;font-size:0.85rem"><i class="fas fa-check-circle"></i> End-to-end encryption</div>
+        </div>
+        <div class="feature-card feature-card--magenta">
+          <div class="feature-icon icon-magenta"><i class="fas fa-database"></i></div>
+          <h3 class="feature-title title-magenta">Data Protection</h3>
+          <p class="feature-desc">No conversation data is stored or tracked. Advanced protection mechanisms with real-time threat detection and response.</p>
+          <div style="margin-top:1rem;color:#FF00FF;font-size:0.85rem"><i class="fas fa-check-circle"></i> Zero data retention</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="docs-card" style="margin-top:3rem;padding:2.5rem;">
+        <h2 class="docs-heading"><i class="fas fa-chart-bar"></i> Security Statistics</h2>
+        <div class="features-grid" style="margin-top:1.5rem">
+          <div style="text-align:center">
+            <div style="font-size:2.5rem;font-family:'Orbitron',sans-serif;color:#00FF94;margin-bottom:0.5rem">99.99%</div>
+            <div style="color:#9ca3af">Uptime Security</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:2.5rem;font-family:'Orbitron',sans-serif;color:#00FF94;margin-bottom:0.5rem">0ms</div>
+            <div style="color:#9ca3af">Data Storage</div>
+          </div>
+          <div style="text-align:center">
+            <div style="font-size:2.5rem;font-family:'Orbitron',sans-serif;color:#00FF94;margin-bottom:0.5rem">24/7</div>
+            <div style="color:#9ca3af">Monitoring</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="site-footer">
+      <p>Built with <i class="fas fa-heart" style="color:#FF3366"></i> by <strong>SHUBHAM YADAV</strong> &mdash; IGRIS AI &copy; 2025</p>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("backBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelector(".page-wrapper").classList.add("fade-out");
+      setTimeout(() => { window.location.href = "/"; }, 280);
+    });
+  </script>
+</body>
+</html>

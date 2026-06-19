@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IGRIS AI — Documentation</title>
+  <meta name="description" content="IGRIS AI documentation — technical specifications, features, and API integration guide." />
+  <meta name="author" content="SHUBHAM YADAV" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="page-wrapper fade-in docs-page">
+
+    <!-- Header -->
+    <header class="chat-header">
+      <a href="/" class="back-btn" id="backBtn" title="Back to home">
+        <i class="fas fa-arrow-left"></i>
+      </a>
+      <div class="chat-header-brand">
+        <div class="dot dot-green pulse-anim"></div>
+        <span class="chat-brand-title logo-text">IGRIS Documentation</span>
+      </div>
+      <div></div>
+    </header>
+
+    <div class="docs-layout">
+
+      <!-- Sidebar -->
+      <nav class="docs-sidebar">
+        <ul class="docs-nav">
+          <li><button class="docs-nav-btn active" onclick="scrollTo('overview')"><i class="fas fa-info-circle"></i> Overview</button></li>
+          <li><button class="docs-nav-btn" onclick="scrollTo('tech')"><i class="fas fa-cogs"></i> Tech Stack</button></li>
+          <li><button class="docs-nav-btn" onclick="scrollTo('features')"><i class="fas fa-star"></i> Features</button></li>
+          <li><button class="docs-nav-btn" onclick="scrollTo('api')"><i class="fas fa-plug"></i> API Reference</button></li>
+          <li><button class="docs-nav-btn" onclick="scrollTo('setup')"><i class="fas fa-terminal"></i> Setup Guide</button></li>
+          <li><button class="docs-nav-btn" onclick="scrollTo('deploy')"><i class="fas fa-rocket"></i> Deployment</button></li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="docs-main">
+        <div class="docs-content">
+
+          <section id="overview" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-info-circle"></i> Overview</h2>
+            <p class="docs-text">
+              <strong>IGRIS AI</strong> is a full-stack AI chatbot built entirely in Python by <strong>SHUBHAM YADAV</strong>.
+              It uses Google Gemini as the AI backbone, Flask for the backend, and vanilla HTML/CSS/JS for the frontend.
+              Fully deployable to Vercel with zero platform dependencies.
+            </p>
+          </section>
+
+          <section id="tech" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-cogs"></i> Tech Stack</h2>
+            <div class="docs-card">
+              <ul class="docs-list">
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>Backend:</strong> Python 3.11+ / Flask 3.0</li>
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>AI Model:</strong> Google Gemini 1.5 Flash</li>
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>Frontend:</strong> Vanilla HTML5, CSS3, JavaScript (ES6+)</li>
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>Fonts:</strong> Orbitron + Roboto (Google Fonts)</li>
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>Icons:</strong> Font Awesome 6</li>
+                <li><i class="fas fa-check-circle icon-green"></i> <strong>Deployment:</strong> Vercel (Python serverless)</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="features" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-star"></i> Features</h2>
+            <div class="docs-grid">
+              <div class="docs-card">
+                <h3 class="docs-card-title title-green">Typewriter Effect</h3>
+                <p class="docs-text">Responses are streamed character-by-character for a premium AI feel.</p>
+              </div>
+              <div class="docs-card">
+                <h3 class="docs-card-title title-cyan">Conversation Memory</h3>
+                <p class="docs-text">Maintains last 10 messages as context for coherent multi-turn conversations.</p>
+              </div>
+              <div class="docs-card">
+                <h3 class="docs-card-title title-magenta">Markdown Rendering</h3>
+                <p class="docs-text">Bold, italic, inline code, and paragraph formatting rendered in real-time.</p>
+              </div>
+              <div class="docs-card">
+                <h3 class="docs-card-title title-green">Emoji Enhancement</h3>
+                <p class="docs-text">Contextual emojis automatically inserted to make responses lively.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="api" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-plug"></i> API Reference</h2>
+            <div class="docs-card">
+              <h3 class="docs-card-title title-green">POST /api/chat</h3>
+              <pre class="docs-code">// Request
+{
+  "message": "Your question here",
+  "history": [
+    { "role": "user", "content": "..." },
+    { "role": "assistant", "content": "..." }
+  ]
+}
+
+// Response
+{
+  "message": "IGRIS response text..."
+}</pre>
+            </div>
+            <div class="docs-card" style="margin-top:1rem">
+              <h3 class="docs-card-title title-cyan">GET /api/health</h3>
+              <pre class="docs-code">// Response
+{
+  "status": "online",
+  "name": "IGRIS AI",
+  "version": "1.0.0",
+  "author": "SHUBHAM YADAV",
+  "gemini_configured": true
+}</pre>
+            </div>
+          </section>
+
+          <section id="setup" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-terminal"></i> Local Setup</h2>
+            <div class="docs-card">
+              <pre class="docs-code"># 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Create .env file
+cp .env.example .env
+# Add your GEMINI_API_KEY to .env
+
+# 3. Run locally
+python api/index.py
+
+# App runs at http://localhost:5000</pre>
+            </div>
+          </section>
+
+          <section id="deploy" class="docs-section">
+            <h2 class="docs-heading"><i class="fas fa-rocket"></i> Vercel Deployment</h2>
+            <div class="docs-card">
+              <pre class="docs-code"># Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel
+
+# Set environment variable in Vercel dashboard:
+# GEMINI_API_KEY = your_key_here</pre>
+            </div>
+            <p class="docs-text" style="margin-top:1rem">
+              Or connect your GitHub repo to Vercel for automatic deployments on every push.
+            </p>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function scrollTo(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      document.querySelectorAll(".docs-nav-btn").forEach(b => b.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+    document.getElementById("backBtn").addEventListener("click", function(e) {
+      e.preventDefault();
+      document.querySelector(".page-wrapper").classList.add("fade-out");
+      setTimeout(() => { window.location.href = "/"; }, 280);
+    });
+  </script>
+</body>
+</html>
