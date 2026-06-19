@@ -72,11 +72,12 @@ def call_gemini(messages: list) -> str:
         },
     }
 
-    # List of models to try in order. If one fails with 503 or 429, try the next.
+    # List of models to try in order. If one fails, try the next.
+    # We use newer 2.x models since some new keys don't have access to 1.5 models.
     models_to_try = [
         "gemini-2.5-flash",
         "gemini-2.0-flash",
-        "gemini-1.5-flash"
+        "gemini-2.0-flash-lite"
     ]
     
     last_error_msg = ""
@@ -109,8 +110,8 @@ def call_gemini(messages: list) -> str:
             last_error_msg = err_msg
             print(f"[IGRIS] Gemini API error {resp.status_code} on {model}: {err_msg}")
             
-            # If rate limited (429) or high demand (503), try the next model
-            if resp.status_code in [429, 503]:
+            # If rate limited (429), high demand (503), or model not found (404), try the next model
+            if resp.status_code in [429, 503, 404]:
                 continue
                 
             # For strict errors (bad request, invalid key), return immediately
@@ -118,8 +119,6 @@ def call_gemini(messages: list) -> str:
                 return f"⚠️ Invalid API request: {err_msg}"
             if resp.status_code == 403:
                 return "⚠️ API key is invalid or expired. Please get a fresh key at https://aistudio.google.com/app/apikey"
-            if resp.status_code == 404:
-                return "⚠️ Model not found. The API key may be invalid. Get a free key at https://aistudio.google.com/app/apikey"
             return f"⚠️ API error ({resp.status_code}): {err_msg}"
             
         except Exception as e:
@@ -127,6 +126,8 @@ def call_gemini(messages: list) -> str:
             return last_error_msg
 
     # If we exhausted all models
+    if last_status_code == 404:
+        return "⚠️ None of the fallback models were found for your API key. Make sure the API key has the Generative Language API enabled."
     if last_status_code == 429:
         return "⚠️ API quota exceeded across all models. Please wait a minute and try again."
     if last_status_code == 503:
