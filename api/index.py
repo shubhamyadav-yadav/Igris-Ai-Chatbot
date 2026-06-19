@@ -10,7 +10,6 @@ from pathlib import Path
 from flask import Flask, render_template, request, jsonify
 from dotenv import load_dotenv
 
-# Always load .env from the project root (one level up from api/)
 _root = Path(__file__).parent.parent
 load_dotenv(dotenv_path=_root / ".env")
 
@@ -42,21 +41,14 @@ WHO_MADE_PATTERNS = [
 
 def call_gemini(messages: list) -> str:
     """Call the Google Gemini API with conversation history."""
-    if not GEMINI_API_KEY:
+    # Fetch the API key dynamically at runtime for Vercel compatibility
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    
+    if not api_key:
         return (
-            "⚠️ GEMINI_API_KEY is not configured. "
-            "Please set it in your .env file. "
-            "Get a free key at https://aistudio.google.com"
+            "⚠️ GEMINI_API_KEY is not configured on the server. "
+            "If you are on Vercel, please add it in the Vercel Dashboard under Settings > Environment Variables."
         )
-
-    # Build the prompt — Gemini uses a different format than OpenAI
-    # We convert the message history to a single conversation string
-    # gemini-2.5-flash — confirmed working with this API key
-    model = "gemini-2.5-flash"
-    url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model}:generateContent?key={GEMINI_API_KEY}"
-    )
 
     # Build contents array for Gemini
     contents = []
@@ -80,31 +72,67 @@ def call_gemini(messages: list) -> str:
         },
     }
 
-    try:
-        resp = requests.post(url, json=payload, timeout=30)
-        resp.raise_for_status()
-        data = resp.json()
-        return data["candidates"][0]["content"]["parts"][0]["text"]
-    except requests.exceptions.Timeout:
-        return "⚠️ The request timed out. Please try again."
-    except requests.exceptions.HTTPError as e:
+    # List of models to try in order. If one fails with 503 or 429, try the next.
+    models_to_try = [
+        "gemini-2.5-flash",
+        "gemini-2.0-flash",
+        "gemini-1.5-flash"
+    ]
+    
+    last_error_msg = ""
+    last_status_code = 500
+
+    for model in models_to_try:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:generateContent?key={api_key}"
+        )
+        
         try:
-            err_body = resp.json()
-            err_msg = err_body.get("error", {}).get("message", str(e))
-        except Exception:
-            err_msg = str(e)
-        print(f"[IGRIS] Gemini API error {resp.status_code}: {err_msg}")
-        if resp.status_code == 400:
-            return f"⚠️ Invalid API request: {err_msg}"
-        if resp.status_code == 403:
-            return "⚠️ API key is invalid or expired. Please get a fresh key at https://aistudio.google.com/app/apikey"
-        if resp.status_code == 404:
-            return "⚠️ Model not found. The API key may be invalid. Get a free key at https://aistudio.google.com/app/apikey — valid Gemini keys start with 'AIza...'"
-        if resp.status_code == 429:
-            return "⚠️ API quota exceeded. Your Gemini API key has hit its rate limit or the free quota is 0. Please:\n1. Get a fresh API key at https://aistudio.google.com/app/apikey\n2. Or wait a minute and try again."
-        return f"⚠️ API error ({resp.status_code}): {err_msg}"
-    except Exception as e:
-        return f"⚠️ Unexpected error: {str(e)}"
+            resp = requests.post(url, json=payload, timeout=30)
+            resp.raise_for_status()
+            data = resp.json()
+            return data["candidates"][0]["content"]["parts"][0]["text"]
+        
+        except requests.exceptions.Timeout:
+            last_error_msg = "⚠️ The request timed out. Please try again."
+            continue  # Try next model
+            
+        except requests.exceptions.HTTPError as e:
+            try:
+                err_body = resp.json()
+                err_msg = err_body.get("error", {}).get("message", str(e))
+            except Exception:
+                err_msg = str(e)
+                
+            last_status_code = resp.status_code
+            last_error_msg = err_msg
+            print(f"[IGRIS] Gemini API error {resp.status_code} on {model}: {err_msg}")
+            
+            # If rate limited (429) or high demand (503), try the next model
+            if resp.status_code in [429, 503]:
+                continue
+                
+            # For strict errors (bad request, invalid key), return immediately
+            if resp.status_code == 400:
+                return f"⚠️ Invalid API request: {err_msg}"
+            if resp.status_code == 403:
+                return "⚠️ API key is invalid or expired. Please get a fresh key at https://aistudio.google.com/app/apikey"
+            if resp.status_code == 404:
+                return "⚠️ Model not found. The API key may be invalid. Get a free key at https://aistudio.google.com/app/apikey"
+            return f"⚠️ API error ({resp.status_code}): {err_msg}"
+            
+        except Exception as e:
+            last_error_msg = f"⚠️ Unexpected error: {str(e)}"
+            return last_error_msg
+
+    # If we exhausted all models
+    if last_status_code == 429:
+        return "⚠️ API quota exceeded across all models. Please wait a minute and try again."
+    if last_status_code == 503:
+        return "⚠️ All Google Gemini models are currently experiencing high demand (503). Please try again later."
+    
+    return f"⚠️ Failed to connect to any Gemini model. Last error: {last_error_msg}"
 
 
 # ─────────────────────────────────────────────
